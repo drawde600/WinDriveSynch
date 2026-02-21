@@ -1,16 +1,25 @@
+using Client.Data;
+using Client.Services;
+
 namespace Client;
 
 static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+
+        var db = new ClientDatabase();
+        db.Initialize();
+
+        var backup = new BackupService(db);
+        backup.RunIfDue();
+        backup.StartDailyTimer();
+
+        // Phase 3 will replace this with #if DEBUG / TrayApplicationContext
+        Application.Run(new System.Windows.Forms.Form());
+
+        backup.Stop();
+    }
 }

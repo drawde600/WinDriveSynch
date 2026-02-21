@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && git fetch --all --prune 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -PathsOnly 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-plan.ps1\" -Json 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/update-agent-context.ps1\" -AgentType claude 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && powershell.exe -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new sln -n WinDriveSynch 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new winforms -n Master -f net8.0-windows -o Master 2>&1 && dotnet new winforms -n Client -f net8.0-windows -o Client 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new winforms -n Master -f net8.0 -o Master 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new winforms -n Client -f net8.0 -o Client 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new classlib -n Core -f net8.0 -o Core 2>&1 && dotnet new nunit -n Tests -f net8.0 -o Tests 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new classlib -n Core -f net8.0 -o Core 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new classlib -n Core -f net8.0 -o Core --force 2>&1 && dotnet new nunit -n Tests -f net8.0 -o Tests 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet new nunit -n Tests -f net8.0 -o Tests --force 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet sln add Master/Master.csproj Client/Client.csproj Core/Core.csproj Tests/Tests.csproj 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet add Master/Master.csproj reference Core/Core.csproj 2>&1 && dotnet add Client/Client.csproj reference Core/Core.csproj 2>&1 && dotnet add Tests/Tests.csproj reference Core/Core.csproj 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet add Master/Master.csproj package Microsoft.Data.Sqlite 2>&1 && dotnet add Client/Client.csproj package Microsoft.Data.Sqlite 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet add Master/Master.csproj package Microsoft.Data.Sqlite --version 8.0.11 2>&1 && dotnet add Client/Client.csproj package Microsoft.Data.Sqlite --version 8.0.11 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet add Tests/Tests.csproj package NSubstitute 2>&1)",
+      "Bash(echo Folders created:*)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet build WinDriveSynch.sln 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && git add .gitignore NuGet.config WinDriveSynch.sln Master/ Client/ Core/ Tests/ specs/ CLAUDE.md && git status --short 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && git commit -m \"$\\(cat <<'EOF'\ndocs: baseline spec, plan, and tasks\n\n- WinDriveSynch.sln with Master \\(WinForms\\), Client \\(WinForms\\), Core \\(classlib\\), Tests \\(NUnit\\)\n- NuGet: Microsoft.Data.Sqlite 8.0.11 in Master/Client; NSubstitute in Tests\n- Folder structure for all four projects per plan.md\n- Core/Constants.cs: TcpPort, SynchExtension, BackupRetentionDays, DefaultIgnorePatterns\n- .gitignore \\(C#/.NET\\) and NuGet.config \\(nuget.org only\\)\n- Full spec, plan, research, data-model, tcp-protocol, quickstart, tasks docs\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>\nEOF\n\\)\" 2>&1)",
+      "Bash(cd /c/Users/drawd/Projects/WinDriveSynch && dotnet build Core/Core.csproj 2>&1)"
+    ]
+  }
+}

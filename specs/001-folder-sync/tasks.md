@@ -24,7 +24,7 @@
 - [x] T005 [P] Create folder structure in `Core/` per plan.md: `Models/`, `Protocol/Messages/`, `Utilities/`
 - [x] T006 [P] Create folder structure in `Tests/` per plan.md: `Unit/`, `Integration/`
 - [x] T007 Create `Core/Constants.cs` — define `TcpPort = 54321`, `SynchExtension = ".synch"`, `BackupRetentionDays = 7`, `DefaultIgnorePatterns` string array: `["Thumbs.db","desktop.ini","*.tmp","*.temp",".DS_Store","~$*","*.lnk"]`
-- [ ] T008 Push GitHub baseline commit — `git add .` then `git commit -m "docs: baseline spec, plan, and tasks"` then `git push -u origin master`
+- [x] T008 Push GitHub baseline commit — `git add .` then `git commit -m "docs: baseline spec, plan, and tasks"` then `git push -u origin master`
 
 **Checkpoint**: Solution compiles with zero errors. Four empty projects exist. `Constants.cs` is readable from all projects.
 
