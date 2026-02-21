@@ -38,55 +38,55 @@
 
 ### Core Models
 
-- [ ] T009 [P] Create `Core/Models/ScanFile.cs` — properties: `int Id`, `int ScanRecordId`, `string RelativePath`, `string FileName`, `string Md5Hash`, `long FileSize`
-- [ ] T010 [P] Create `Core/Models/ScanRecord.cs` — properties: `int Id`, `int? ProfileId`, `string Side`, `string FolderPath`, `DateTime ScannedAt`, `int FileCount`, `long TotalBytes`
-- [ ] T011 [P] Create `Core/Models/ChangeEvent.cs` — properties: `int Id`, `int? ProfileId`, `string Side`, `string ChangeType` (New/Deleted/Renamed/Conflict), `string FilePath`, `string? OldPath`, `string? Md5Hash`, `long? FileSize`, `DateTime DetectedAt`, `int DetectedByScanId`
-- [ ] T012 [P] Create `Core/Models/SyncProfile.cs` — properties: `int Id`, `string Name`, `string RemoteIp`, `string LocalFolder`, `string RemoteFolder`, `DateTime CreatedAt`, `DateTime? LastUsedAt`
-- [ ] T013 [P] Create `Core/Models/SyncSession.cs` — properties: `int Id`, `int ProfileId`, `string Status` (InProgress/Paused/Completed/Interrupted), `DateTime StartedAt`, `DateTime? CompletedAt`, `int? MasterScanId`, `int? ClientScanId`, `int TotalNodes`, `int CompletedNodes`
-- [ ] T014 [P] Create `Core/Models/SyncNode.cs` — properties: `int Id`, `int SessionId`, `string NodePath`, `string Direction` (MasterToClient/ClientToMaster), `string Status` (Pending/InProgress/Completed/Failed), `int FileCount`, `int CompletedFiles`, `DateTime? StartedAt`, `DateTime? CompletedAt`
-- [ ] T015 [P] Create `Core/Models/SyncFileRecord.cs` — properties: `int Id`, `int NodeId`, `string RelativePath`, `long FileSize`, `int SortOrder`, `string Status` (Pending/Completed/Failed/Skipped/Conflict), `string? ErrorDetail`, `DateTime? TransferredAt`, `bool? VerificationPassed`
+- [x] T009 [P] Create `Core/Models/ScanFile.cs` — properties: `int Id`, `int ScanRecordId`, `string RelativePath`, `string FileName`, `string Md5Hash`, `long FileSize`
+- [x] T010 [P] Create `Core/Models/ScanRecord.cs` — properties: `int Id`, `int? ProfileId`, `string Side`, `string FolderPath`, `DateTime ScannedAt`, `int FileCount`, `long TotalBytes`
+- [x] T011 [P] Create `Core/Models/ChangeEvent.cs` — properties: `int Id`, `int? ProfileId`, `string Side`, `string ChangeType` (New/Deleted/Renamed/Conflict), `string FilePath`, `string? OldPath`, `string? Md5Hash`, `long? FileSize`, `DateTime DetectedAt`, `int DetectedByScanId`
+- [x] T012 [P] Create `Core/Models/SyncProfile.cs` — properties: `int Id`, `string Name`, `string RemoteIp`, `string LocalFolder`, `string RemoteFolder`, `DateTime CreatedAt`, `DateTime? LastUsedAt`
+- [x] T013 [P] Create `Core/Models/SyncSession.cs` — properties: `int Id`, `int ProfileId`, `string Status` (InProgress/Paused/Completed/Interrupted), `DateTime StartedAt`, `DateTime? CompletedAt`, `int? MasterScanId`, `int? ClientScanId`, `int TotalNodes`, `int CompletedNodes`
+- [x] T014 [P] Create `Core/Models/SyncNode.cs` — properties: `int Id`, `int SessionId`, `string NodePath`, `string Direction` (MasterToClient/ClientToMaster), `string Status` (Pending/InProgress/Completed/Failed), `int FileCount`, `int CompletedFiles`, `DateTime? StartedAt`, `DateTime? CompletedAt`
+- [x] T015 [P] Create `Core/Models/SyncFileRecord.cs` — properties: `int Id`, `int NodeId`, `string RelativePath`, `long FileSize`, `int SortOrder`, `string Status` (Pending/Completed/Failed/Skipped/Conflict), `string? ErrorDetail`, `DateTime? TransferredAt`, `bool? VerificationPassed`
 
 ### Core Protocol
 
-- [ ] T016 [P] Create `Core/Protocol/MessageType.cs` — enum with all 14 message types: `Connect`, `ConnectAck`, `Disconnect`, `IgnoreList`, `IgnoreListAck`, `ScanRequest`, `ScanProgress`, `ScanResult`, `FileSendRequest`, `FileSendReady`, `FileData`, `FileReceiveResult`, `FileFetchRequest`, `Error`
-- [ ] T017 [P] Create `Core/Protocol/MessageFrame.cs` — static helpers: `WriteMessage(NetworkStream stream, string json)` writes 4-byte little-endian length then UTF-8 bytes; `ReadMessage(NetworkStream stream) → string` reads 4-byte length then payload; `WriteFileFrame(NetworkStream, string headerJson, Stream fileData)` writes nested header length + header + raw bytes; `ReadFileHeader(NetworkStream) → (string headerJson, long fileDataLength)`
-- [ ] T018 [P] Create `Core/Protocol/Messages/ConnectMessage.cs` and `ConnectAckMessage.cs` — typed classes with `string Type`, version fields, `exposedFolder` in Ack; use `System.Text.Json` for serialization
-- [ ] T019 [P] Create `Core/Protocol/Messages/ScanMessages.cs` — `ScanRequestMessage`, `ScanProgressMessage` (filesScanned, currentFile), `ScanResultMessage` (scanId, scannedAt, fileCount, totalBytes, `List<ScanFile> Files`, `List<ChangeEvent> ChangeLog`)
-- [ ] T020 [P] Create `Core/Protocol/Messages/TransferMessages.cs` — `FileSendRequestMessage` (relativePath, fileSize, md5), `FileSendReadyMessage`, `FileDataHeaderMessage` (relativePath, fileSize, md5), `FileReceiveResultMessage` (relativePath, success, verificationPassed, error), `FileFetchRequestMessage` (relativePath)
-- [ ] T021 [P] Create `Core/Protocol/Messages/ControlMessages.cs` — `IgnoreListMessage` (patterns string[]), `IgnoreListAckMessage` (patternCount), `DisconnectMessage`, `ErrorMessage` (code, message)
+- [x] T016 [P] Create `Core/Protocol/MessageType.cs` — enum with all 14 message types: `Connect`, `ConnectAck`, `Disconnect`, `IgnoreList`, `IgnoreListAck`, `ScanRequest`, `ScanProgress`, `ScanResult`, `FileSendRequest`, `FileSendReady`, `FileData`, `FileReceiveResult`, `FileFetchRequest`, `Error`
+- [x] T017 [P] Create `Core/Protocol/MessageFrame.cs` — static helpers: `WriteMessage(NetworkStream stream, string json)` writes 4-byte little-endian length then UTF-8 bytes; `ReadMessage(NetworkStream stream) → string` reads 4-byte length then payload; `WriteFileFrame(NetworkStream, string headerJson, Stream fileData)` writes nested header length + header + raw bytes; `ReadFileHeader(NetworkStream) → (string headerJson, long fileDataLength)`
+- [x] T018 [P] Create `Core/Protocol/Messages/ConnectMessage.cs` and `ConnectAckMessage.cs` — typed classes with `string Type`, version fields, `exposedFolder` in Ack; use `System.Text.Json` for serialization
+- [x] T019 [P] Create `Core/Protocol/Messages/ScanMessages.cs` — `ScanRequestMessage`, `ScanProgressMessage` (filesScanned, currentFile), `ScanResultMessage` (scanId, scannedAt, fileCount, totalBytes, `List<ScanFile> Files`, `List<ChangeEvent> ChangeLog`)
+- [x] T020 [P] Create `Core/Protocol/Messages/TransferMessages.cs` — `FileSendRequestMessage` (relativePath, fileSize, md5), `FileSendReadyMessage`, `FileDataHeaderMessage` (relativePath, fileSize, md5), `FileReceiveResultMessage` (relativePath, success, verificationPassed, error), `FileFetchRequestMessage` (relativePath)
+- [x] T021 [P] Create `Core/Protocol/Messages/ControlMessages.cs` — `IgnoreListMessage` (patterns string[]), `IgnoreListAckMessage` (patternCount), `DisconnectMessage`, `ErrorMessage` (code, message)
 
 ### Core Utilities
 
-- [ ] T022 [P] Create `Core/Utilities/Md5Helper.cs` — `ComputeHash(string filePath) → string` reads file as stream using `MD5.TransformBlock` in 64KB chunks, returns lowercase hex; `ComputeHash(Stream stream) → string` for in-memory use during receive
-- [ ] T023 [P] Create `Core/Utilities/IgnoreMatcher.cs` — `IsIgnored(string fileName, IEnumerable<string> patterns) → bool`; supports exact name match (`Thumbs.db`) and simple wildcard (`*.tmp`, `~$*`); case-insensitive on Windows
-- [ ] T024 [P] Create `Core/Utilities/FileSizeComparer.cs` — `IComparer<SyncFileRecord>` implementation that sorts ascending by `FileSize`; used by `SyncService` to order files smallest-first within a node
+- [x] T022 [P] Create `Core/Utilities/Md5Helper.cs` — `ComputeHash(string filePath) → string` reads file as stream using `MD5.TransformBlock` in 64KB chunks, returns lowercase hex; `ComputeHash(Stream stream) → string` for in-memory use during receive
+- [x] T023 [P] Create `Core/Utilities/IgnoreMatcher.cs` — `IsIgnored(string fileName, IEnumerable<string> patterns) → bool`; supports exact name match (`Thumbs.db`) and simple wildcard (`*.tmp`, `~$*`); case-insensitive on Windows
+- [x] T024 [P] Create `Core/Utilities/FileSizeComparer.cs` — `IComparer<SyncFileRecord>` implementation that sorts ascending by `FileSize`; used by `SyncService` to order files smallest-first within a node
 
 ### Master Database & Repositories
 
-- [ ] T025 Create `Master/Data/MasterDatabase.cs` — opens/creates `%APPDATA%\WinDriveSynch\master.db`; `Initialize()` creates all 9 tables (SyncProfile, ScanRecord, ScanFile, ChangeEvent, SyncSession, SyncNode, SyncFileRecord, IgnorePattern, DatabaseBackup) with columns and indexes from data-model.md; seeds default IgnorePattern rows from `Constants.DefaultIgnorePatterns`
-- [ ] T026 [P] Create `Master/Data/Repositories/ProfileRepository.cs` — `GetAll()`, `GetById(int)`, `Save(SyncProfile)`, `Delete(int)`, `UpdateLastUsed(int)` using `Microsoft.Data.Sqlite` parameterized queries
-- [ ] T027 [P] Create `Master/Data/Repositories/ScanRepository.cs` — `SaveScanRecord(ScanRecord) → int`, `SaveScanFiles(int scanRecordId, List<ScanFile>)`, `GetLatestScanRecord(string side, string folderPath) → ScanRecord?`, `GetScanFiles(int scanRecordId) → List<ScanFile>`, `GetAllScanRecords(string side, string folderPath) → List<ScanRecord>`
-- [ ] T028 [P] Create `Master/Data/Repositories/ChangeEventRepository.cs` — `Save(ChangeEvent)`, `GetAll(int profileId) → List<ChangeEvent>`, `DeleteForPath(string relativePath, int profileId)` (called after successful sync), `GetByType(int profileId, string changeType) → List<ChangeEvent>`
-- [ ] T029 [P] Create `Master/Data/Repositories/SessionRepository.cs` — `CreateSession(SyncSession) → int`, `UpdateSessionStatus(int id, string status)`, `CreateNode(SyncNode) → int`, `UpdateNodeStatus(int id, string status)`, `CreateFileRecord(SyncFileRecord) → int`, `UpdateFileRecord(int id, string status, string? error, bool? verified)`, `GetIncompleteSession() → SyncSession?`, `GetNodesForSession(int sessionId) → List<SyncNode>`, `GetFileRecordsForNode(int nodeId) → List<SyncFileRecord>`
-- [ ] T030 [P] Create `Master/Data/Repositories/IgnoreListRepository.cs` — `GetAll() → List<IgnorePattern>`, `Add(string pattern)`, `Remove(int id)`
+- [x] T025 Create `Master/Data/MasterDatabase.cs` — opens/creates `%APPDATA%\WinDriveSynch\master.db`; `Initialize()` creates all 9 tables (SyncProfile, ScanRecord, ScanFile, ChangeEvent, SyncSession, SyncNode, SyncFileRecord, IgnorePattern, DatabaseBackup) with columns and indexes from data-model.md; seeds default IgnorePattern rows from `Constants.DefaultIgnorePatterns`
+- [x] T026 [P] Create `Master/Data/Repositories/ProfileRepository.cs` — `GetAll()`, `GetById(int)`, `Save(SyncProfile)`, `Delete(int)`, `UpdateLastUsed(int)` using `Microsoft.Data.Sqlite` parameterized queries
+- [x] T027 [P] Create `Master/Data/Repositories/ScanRepository.cs` — `SaveScanRecord(ScanRecord) → int`, `SaveScanFiles(int scanRecordId, List<ScanFile>)`, `GetLatestScanRecord(string side, string folderPath) → ScanRecord?`, `GetScanFiles(int scanRecordId) → List<ScanFile>`, `GetAllScanRecords(string side, string folderPath) → List<ScanRecord>`
+- [x] T028 [P] Create `Master/Data/Repositories/ChangeEventRepository.cs` — `Save(ChangeEvent)`, `GetAll(int profileId) → List<ChangeEvent>`, `DeleteForPath(string relativePath, int profileId)` (called after successful sync), `GetByType(int profileId, string changeType) → List<ChangeEvent>`
+- [x] T029 [P] Create `Master/Data/Repositories/SessionRepository.cs` — `CreateSession(SyncSession) → int`, `UpdateSessionStatus(int id, string status)`, `CreateNode(SyncNode) → int`, `UpdateNodeStatus(int id, string status)`, `CreateFileRecord(SyncFileRecord) → int`, `UpdateFileRecord(int id, string status, string? error, bool? verified)`, `GetIncompleteSession() → SyncSession?`, `GetNodesForSession(int sessionId) → List<SyncNode>`, `GetFileRecordsForNode(int nodeId) → List<SyncFileRecord>`
+- [x] T030 [P] Create `Master/Data/Repositories/IgnoreListRepository.cs` — `GetAll() → List<IgnorePattern>`, `Add(string pattern)`, `Remove(int id)`
 
 ### Client Database & Repositories
 
-- [ ] T031 Create `Client/Data/ClientDatabase.cs` — opens/creates `%APPDATA%\WinDriveSynch\client.db`; `Initialize()` creates tables: ScanRecord, ScanFile, ChangeEvent, ClientConfig (single row), DatabaseBackup with indexes from data-model.md; inserts default ClientConfig row if absent
-- [ ] T032 [P] Create `Client/Data/Repositories/ScanRepository.cs` — same interface as Master ScanRepository, scoped to client.db
-- [ ] T033 [P] Create `Client/Data/Repositories/ChangeEventRepository.cs` — same interface as Master, scoped to client.db; `Side` always 'Client'
+- [x] T031 Create `Client/Data/ClientDatabase.cs` — opens/creates `%APPDATA%\WinDriveSynch\client.db`; `Initialize()` creates tables: ScanRecord, ScanFile, ChangeEvent, ClientConfig (single row), DatabaseBackup with indexes from data-model.md; inserts default ClientConfig row if absent
+- [x] T032 [P] Create `Client/Data/Repositories/ScanRepository.cs` — same interface as Master ScanRepository, scoped to client.db
+- [x] T033 [P] Create `Client/Data/Repositories/ChangeEventRepository.cs` — same interface as Master, scoped to client.db; `Side` always 'Client'
 
 ### Backup Service (Both Apps)
 
-- [ ] T034 [P] Create `Master/Services/BackupService.cs` — `RunIfDue()`: checks DatabaseBackup table for latest entry; if >24h ago or no entries, calls `SqliteConnection.BackupDatabase()` to `%APPDATA%\WinDriveSynch\Backups\master-backup-YYYYMMDD.db`; inserts row into DatabaseBackup; queries all rows ordered by CreatedAt DESC and deletes files + rows beyond index 7; `StartDailyTimer()` launches 24h `System.Threading.Timer`
-- [ ] T035 [P] Create `Client/Services/BackupService.cs` — identical logic for `client.db`, backup named `client-backup-YYYYMMDD.db`
+- [x] T034 [P] Create `Master/Services/BackupService.cs` — `RunIfDue()`: checks DatabaseBackup table for latest entry; if >24h ago or no entries, calls `SqliteConnection.BackupDatabase()` to `%APPDATA%\WinDriveSynch\Backups\master-backup-YYYYMMDD.db`; inserts row into DatabaseBackup; queries all rows ordered by CreatedAt DESC and deletes files + rows beyond index 7; `StartDailyTimer()` launches 24h `System.Threading.Timer`
+- [x] T035 [P] Create `Client/Services/BackupService.cs` — identical logic for `client.db`, backup named `client-backup-YYYYMMDD.db`
 
 ### WinForms Form Shells
 
-- [ ] T036 Create all empty Designer-editable form shells in `Master/Forms/`: `MainForm.cs`+`.Designer.cs`+`.resx`, `ProfileManagerForm.cs`+`.Designer.cs`+`.resx`, `IgnoreListForm.cs`+`.Designer.cs`+`.resx`, `SessionHistoryForm.cs`+`.Designer.cs`+`.resx` — each with `InitializeComponent()` only, no business logic; verify each opens in Visual Studio Designer
-- [ ] T037 Create empty Designer-editable form shell in `Client/Forms/`: `DebugForm.cs`+`.Designer.cs`+`.resx` — opens in Designer with no errors
-- [ ] T038 [P] Create empty Designer-compatible `Master/Controls/DiffTreeView.cs`+`.Designer.cs` and `Master/Controls/SyncProgressPanel.cs`+`.Designer.cs` — inherit `UserControl`, parameterless constructor, `InitializeComponent()` only, verify drag-onto-form works in Designer
-- [ ] T039 Push scaffold commit — `git commit -m "scaffold: solution structure, databases, shared models and protocol"` then `git push`
+- [x] T036 Create all empty Designer-editable form shells in `Master/Forms/`: `MainForm.cs`+`.Designer.cs`+`.resx`, `ProfileManagerForm.cs`+`.Designer.cs`+`.resx`, `IgnoreListForm.cs`+`.Designer.cs`+`.resx`, `SessionHistoryForm.cs`+`.Designer.cs`+`.resx` — each with `InitializeComponent()` only, no business logic; verify each opens in Visual Studio Designer
+- [x] T037 Create empty Designer-editable form shell in `Client/Forms/`: `DebugForm.cs`+`.Designer.cs`+`.resx` — opens in Designer with no errors
+- [x] T038 [P] Create empty Designer-compatible `Master/Controls/DiffTreeView.cs`+`.Designer.cs` and `Master/Controls/SyncProgressPanel.cs`+`.Designer.cs` — inherit `UserControl`, parameterless constructor, `InitializeComponent()` only, verify drag-onto-form works in Designer
+- [x] T039 Push scaffold commit — `git commit -m "scaffold: solution structure, databases, shared models and protocol"` then `git push`
 
 **Checkpoint**: Solution compiles. All table schemas created. All repositories have working CRUD. Form shells open in VS Designer. Backup service creates a backup file and prunes to 7.
 

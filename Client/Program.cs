@@ -1,4 +1,5 @@
 using Client.Data;
+using Client.Forms;
 using Client.Services;
 
 namespace Client;
@@ -17,9 +18,18 @@ static class Program
         backup.RunIfDue();
         backup.StartDailyTimer();
 
-        // Phase 3 will replace this with #if DEBUG / TrayApplicationContext
-        Application.Run(new System.Windows.Forms.Form());
+        var server = new NetworkServer();
+        server.Start();
 
+#if DEBUG
+        var form = new DebugForm();
+        form.Initialize(db, server);
+        Application.Run(form);
+#else
+        Application.Run(new TrayApplicationContext(db, server));
+#endif
+
+        server.Stop();
         backup.Stop();
     }
 }
