@@ -18,6 +18,11 @@ public class ScanRequestMessage
 
 public class ScanRequestData
 {
+    /// <summary>The ClientFolder.Id the Master wants scanned.</summary>
+    [JsonPropertyName("folderId")]
+    public int FolderId { get; set; }
+
+    /// <summary>Resolved path (echoed back for confirmation / fallback).</summary>
     [JsonPropertyName("folderPath")]
     public string FolderPath { get; set; } = string.Empty;
 }

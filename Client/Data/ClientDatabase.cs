@@ -24,7 +24,6 @@ public class ClientDatabase
         using var cmd = conn.CreateCommand();
         cmd.CommandText = GetSchema();
         cmd.ExecuteNonQuery();
-        SeedDefaultConfig(conn);
     }
 
     private static string GetSchema() => """
@@ -65,9 +64,11 @@ public class ClientDatabase
         );
         CREATE INDEX IF NOT EXISTS IX_ChangeEvent_Profile ON ChangeEvent(ProfileId, Side, FilePath);
 
-        CREATE TABLE IF NOT EXISTS ClientConfig (
-            Id            INTEGER PRIMARY KEY,
-            ExposedFolder TEXT    NOT NULL DEFAULT ''
+        CREATE TABLE IF NOT EXISTS ClientFolder (
+            Id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            Name        TEXT    NOT NULL,
+            FolderPath  TEXT    NOT NULL UNIQUE,
+            CreatedAt   TEXT    NOT NULL
         );
 
         CREATE TABLE IF NOT EXISTS DatabaseBackup (
@@ -76,11 +77,4 @@ public class ClientDatabase
             CreatedAt   TEXT    NOT NULL
         );
         """;
-
-    private static void SeedDefaultConfig(SqliteConnection conn)
-    {
-        using var cmd = conn.CreateCommand();
-        cmd.CommandText = "INSERT OR IGNORE INTO ClientConfig(Id, ExposedFolder) VALUES(1, '')";
-        cmd.ExecuteNonQuery();
-    }
 }

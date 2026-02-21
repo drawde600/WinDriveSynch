@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using Core.Models;
 using Core.Protocol;
 using Core.Protocol.Messages;
 
@@ -11,6 +12,9 @@ public class NetworkServer
     private Thread? _listenThread;
     private volatile bool _running;
 
+    // Folders available to scan — loaded from DB by Program.cs, updated via UI
+    private List<ClientFolder> _availableFolders = [];
+
     // Current session ignore patterns (set by Master before each scan)
     private string[] _ignorePatterns = [];
     public string[] IgnorePatterns => _ignorePatterns;
@@ -18,11 +22,19 @@ public class NetworkServer
     // Events — raised on background thread; UI must Invoke
     public event Action<string>? Connected;      // arg = master IP
     public event Action? Disconnected;
-    public event Action<string>? MessageLogged;  // arg = log line for DebugForm
-    public event Func<string[], Task<(int scanId, string scanResultJson)>>? ScanRequested;
+    public event Action<string>? MessageLogged;  // for DebugForm log
+
+    /// <summary>
+    /// Called by the scan service when SCAN_REQUEST arrives.
+    /// Args: (folderId, ignorePatterns) → returns (scanId, scanResultJson)
+    /// </summary>
+    public event Func<int, string[], Task<(int scanId, string scanResultJson)>>? ScanRequested;
 
     public bool IsConnected { get; private set; }
-    public string ExposedFolder { get; set; } = string.Empty;
+
+    /// <summary>Replaces the in-memory folder list (called after DB changes).</summary>
+    public void SetAvailableFolders(List<ClientFolder> folders) =>
+        _availableFolders = folders;
 
     public void Start()
     {
@@ -73,20 +85,18 @@ public class NetworkServer
             {
                 // Expect CONNECT
                 string json = MessageFrame.ReadMessage(stream);
-                string type = MessageEnvelope.GetType(json);
-
-                if (type != "CONNECT")
+                if (MessageEnvelope.GetType(json) != "CONNECT")
                 {
-                    SendError(stream, "UNEXPECTED", $"Expected CONNECT, got {type}");
+                    SendError(stream, "UNEXPECTED", "Expected CONNECT");
                     return;
                 }
 
-                // Respond CONNECT_ACK
+                // Respond CONNECT_ACK with all available folders
                 var ack = new ConnectAckMessage
                 {
                     Data = new ConnectAckData
                     {
-                        ExposedFolder = ExposedFolder,
+                        AvailableFolders = new List<ClientFolder>(_availableFolders),
                         Status = "Ready"
                     }
                 };
@@ -94,16 +104,16 @@ public class NetworkServer
 
                 IsConnected = true;
                 Connected?.Invoke(masterIp);
-                Log($"Master connected: {masterIp}");
+                Log($"Master connected: {masterIp} — sent {_availableFolders.Count} folder(s)");
 
-                // Remove timeout for the session loop (long-running)
+                // Remove timeout for the session loop
                 tcpClient.ReceiveTimeout = 0;
 
                 // Message loop
                 while (true)
                 {
                     json = MessageFrame.ReadMessage(stream);
-                    type = MessageEnvelope.GetType(json);
+                    string type = MessageEnvelope.GetType(json);
                     Log($"← {type}");
 
                     switch (type)
@@ -129,7 +139,7 @@ public class NetworkServer
                             break;
 
                         default:
-                            Log($"Unknown message type: {type}");
+                            Log($"Unknown message: {type}");
                             SendError(stream, "UNEXPECTED", $"Unknown type: {type}");
                             break;
                     }
@@ -156,45 +166,51 @@ public class NetworkServer
     {
         var msg = IgnoreListMessage.FromJson(json);
         _ignorePatterns = msg.Data.Patterns;
-
         var ack = new IgnoreListAckMessage { Data = new IgnoreListAckData { PatternCount = _ignorePatterns.Length } };
         MessageFrame.WriteMessage(stream, ack.ToJson());
-        Log($"Ignore list set: {_ignorePatterns.Length} patterns");
+        Log($"Ignore list: {_ignorePatterns.Length} patterns");
     }
 
     private void HandleScanRequest(NetworkStream stream, string json)
     {
+        var req = ScanRequestMessage.FromJson(json);
+        int folderId = req.Data.FolderId;
+
+        var folder = _availableFolders.Find(f => f.Id == folderId);
+        if (folder is null)
+        {
+            SendError(stream, "FOLDER_NOT_FOUND", $"No folder with Id={folderId} configured on Client.");
+            return;
+        }
+        if (!Directory.Exists(folder.FolderPath))
+        {
+            SendError(stream, "FOLDER_NOT_FOUND", $"Folder no longer exists: {folder.FolderPath}");
+            return;
+        }
+
         if (ScanRequested is null)
         {
             SendError(stream, "SCAN_FAILED", "No scan handler registered.");
             return;
         }
 
-        if (string.IsNullOrEmpty(ExposedFolder) || !Directory.Exists(ExposedFolder))
-        {
-            SendError(stream, "FOLDER_NOT_FOUND", $"Exposed folder not configured or missing: {ExposedFolder}");
-            return;
-        }
-
-        // Run scan asynchronously on thread pool, block this thread waiting for result
-        var task = ScanRequested.Invoke(_ignorePatterns);
+        var task = ScanRequested.Invoke(folderId, _ignorePatterns);
         task.Wait();
         var (_, scanResultJson) = task.Result;
-
         MessageFrame.WriteMessage(stream, scanResultJson);
         Log("SCAN_RESULT sent.");
     }
 
     private void HandleFileSendRequest(NetworkStream stream, string json)
     {
-        // Implemented in Phase 6 (FileServer wired here)
-        SendError(stream, "UNEXPECTED", "FILE_SEND_REQUEST handler not yet implemented.");
+        // Wired in Phase 6 (FileServer)
+        SendError(stream, "UNEXPECTED", "FILE_SEND_REQUEST not yet implemented.");
     }
 
     private void HandleFileFetchRequest(NetworkStream stream, string json)
     {
-        // Implemented in Phase 6 (FileServer wired here)
-        SendError(stream, "UNEXPECTED", "FILE_FETCH_REQUEST handler not yet implemented.");
+        // Wired in Phase 6 (FileServer)
+        SendError(stream, "UNEXPECTED", "FILE_FETCH_REQUEST not yet implemented.");
     }
 
     private static void SendError(NetworkStream stream, string code, string message)

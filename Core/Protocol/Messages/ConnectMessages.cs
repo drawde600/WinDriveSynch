@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Core.Models;
 
 namespace Core.Protocol.Messages;
 
@@ -41,8 +42,9 @@ public class ConnectAckData
     [JsonPropertyName("clientVersion")]
     public string ClientVersion { get; set; } = "1.0.0";
 
-    [JsonPropertyName("exposedFolder")]
-    public string ExposedFolder { get; set; } = string.Empty;
+    /// <summary>All folders the Client has configured — Master presents these for selection.</summary>
+    [JsonPropertyName("availableFolders")]
+    public List<ClientFolder> AvailableFolders { get; set; } = [];
 
     [JsonPropertyName("status")]
     public string Status { get; set; } = "Ready";
